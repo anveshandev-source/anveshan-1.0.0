@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pgvector
+asyncpg
+redis
+python-dotenv
+openai
+langchain
+langchain-community
+langchain-openai
+pydantic-settings
+pymupdf
+pytesseract
+pdf2image
+pypdf

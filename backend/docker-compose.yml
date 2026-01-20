@@ -1,0 +1,54 @@
+services:
+  # 1. The Database (Postgres + Vector Extension)
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: exam_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: exam_rag_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. The Cache (Redis)
+  cache:
+    image: redis:7-alpine
+    container_name: exam_cache
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # 3. The Database Viewer (GUI)
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+  # 4. The Backend API (FastAPI)
+  backend:
+    build: .
+    container_name: exam_backend
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - cache
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:secretpassword@db:5432/exam_rag_db}
+      REDIS_URL: redis://cache:6379
+    dns:
+      - 8.8.8.8
+
+volumes:
+  postgres_data:

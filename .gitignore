@@ -1,0 +1,19 @@
+
+# Environment Variables
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Docker
+postgres_data/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
